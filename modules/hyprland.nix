@@ -1,0 +1,27 @@
+{ pkgs, ... }:
+
+{
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true; # Session läuft als systemd-Target, Autostart über User-Dienste
+    xwayland.enable = true; # für Legacy-X11-Anwendungen (z.B. manche VPN-GUIs)
+  };
+
+  # Polkit-Agent für grafische Passwort-Abfragen (z.B. NetworkManager, GParted)
+  security.polkit.enable = true;
+
+  # PAM-Eintrag für hyprlock (Bildschirmsperre, ersetzt i3lock aus der i3-Config).
+  # Bewusst NICHT programs.hyprlock.enable: das würde zusätzlich hypridle
+  # aktivieren, das ohne eigene Config nichts sinnvolles tut.
+  security.pam.services.hyprlock = { };
+
+  # Hinweis für Electron-Apps (VS Code, Thunderbird teilweise), nativ Wayland zu nutzen.
+  # Systemweit statt in home.sessionVariables, weil Letztere nur Login-Shells erreichen,
+  # nicht die über SDDM/UWSM gestartete Session. Firefox nutzt Wayland von selbst;
+  # SDL_VIDEODRIVER wird bewusst nicht gesetzt (kann Spiele wie Stardew Valley stören).
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    # Mit X11-Fallback, falls ein Qt-Programm kein Wayland-Plugin hat
+    QT_QPA_PLATFORM = "wayland;xcb";
+  };
+}

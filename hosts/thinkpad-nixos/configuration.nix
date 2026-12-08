@@ -1,0 +1,111 @@
+{ config, pkgs, lib, ... }:
+
+{
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nixpkgs.config.allowUnfree = true;
+
+  # --- Bootloader: systemd-boot + LUKS ---
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  boot.initrd.luks.devices."cryptroot" = {
+    # TODO: UUID mit 'blkid /dev/sda2' ermitteln und hier einsetzen
+    device = "/dev/disk/by-uuid/XXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX";
+    allowDiscards = true; # TRIM für SSDs durch die Verschlüsselung durchreichen
+  };
+
+  # Swapfile (im Btrfs-Subvolume @swap angelegt)
+  swapDevices = [
+    {
+      device = "/swap/swapfile";
+    }
+  ];
+
+  # --- Audio: PipeWire (wpctl in den Hyprland-Keybindings, Waybar-pulseaudio) ---
+  services.pulseaudio.enable = false;
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+  };
+
+  # --- Energie / ThinkPad ---
+  services.upower.enable = true; # Akkustatus für Waybar
+  services.thermald.enable = true;
+  services.tlp.enable = true;
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "suspend";
+    HandleLidSwitchDocked = "ignore";
+  };
+
+  # --- Netzwerk ---
+  networking.hostName = "thinkpad-nixos";
+  # (NetworkManager-Konfiguration inkl. VPN-Plugins: siehe modules/networking.nix)
+
+  # --- Zeitzone & Locale ---
+  time.timeZone = "Europe/Berlin";
+  i18n.defaultLocale = "de_DE.UTF-8";
+  console.keyMap = "de";
+
+  # --- Grafik (Basis, NVIDIA-Details in modules/nvidia.nix) ---
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true; # 32-Bit OpenGL (z.B. für ältere/proprietäre Apps)
+  };
+
+  # --- Benutzer ---
+  # 'nixos-install' fragt nur nach dem root-Passwort, nicht nach dem von "kev".
+  # Ohne eines der beiden Felder unten (oder ein manuelles 'passwd kev' nach der
+  # Installation) kannst du dich nicht einloggen.
+  #
+  # Empfohlen: gehashtes Passwort, im Live-System erzeugen mit
+  #   nix-shell -p mkpasswd --run "mkpasswd -m sha-512"
+  # und hier eintragen (Zeile einkommentieren).
+  # ACHTUNG: Einen Platzhalter-Hash NICHT stehen lassen, er sperrt dich aus.
+  users.users.kev = {
+    isNormalUser = true;
+    description = "User";
+    extraGroups = [ "wheel" "networkmanager" "video" "input" ];
+    shell = pkgs.zsh;
+    # hashedPassword = "$6$...";
+    # Einfachere Alternative (Passwort landet im Klartext im Nix-Store, danach per 'passwd' ändern):
+    # initialPassword = "changeme";
+  };
+  programs.zsh.enable = true; # Shell systemweit registrieren
+
+  # --- Display Manager: SDDM mit Wayland-Support ---
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+  services.displayManager.defaultSession = "hyprland-uwsm";
+  services.displayManager.autoLogin.enable = false;
+
+  # --- Nützliche Basis-Pakete systemweit ---
+  environment.systemPackages = with pkgs; [
+    git
+    wget
+    curl
+    cryptsetup
+    btrfs-progs
+  ];
+
+  # XDG Desktop Portal (für Screensharing, Dateiauswahl-Dialoge etc. unter Wayland)
+  xdg.portal.enable = true;
+  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+
+  # Hack Nerd Font dient als Haupt-Mono-/Terminal-Font und bringt bereits
+  # gepatchte Glyphen (Font Awesome, Powerline, Devicons etc.) für Waybar,
+  # Wofi und Kitty mit.
+  fonts.packages = with pkgs; [
+    noto-fonts
+    noto-fonts-color-emoji
+    nerd-fonts.hack
+  ];
+
+  system.stateVersion = "26.11";
+}
