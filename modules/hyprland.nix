@@ -15,6 +15,11 @@
   # aktivieren, das ohne eigene Config nichts sinnvolles tut.
   security.pam.services.hyprlock = { };
 
+  # KDE Connect (Handy-Kopplung): installiert das Paket und öffnet die Firewall-Ports
+  # 1714-1764 (TCP/UDP), ohne die sich Geräte im WLAN nicht finden. Der Dienst selbst
+  # startet über Home-Manager (siehe home/kev/apps.nix).
+  programs.kdeconnect.enable = true;
+
   # Hinweis für Electron-Apps (VS Code, Thunderbird teilweise), nativ Wayland zu nutzen.
   # Systemweit statt in home.sessionVariables, weil Letztere nur Login-Shells erreichen,
   # nicht die über SDDM/UWSM gestartete Session. Firefox nutzt Wayland von selbst;

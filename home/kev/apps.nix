@@ -23,7 +23,31 @@
     matchBlocks."*".addKeysToAgent = "yes";
   };
 
+  # KDE Connect: Daemon und Tray-Symbol (Waybar-Tray) starten mit der Session.
+  # Firewall-Ports: siehe modules/hyprland.nix
+  services.kdeconnect = {
+    enable = true;
+    indicator = true;
+  };
+
+  # Synology Drive Client als User-Dienst, startet mit der Hyprland-Session.
+  # Das Tray-Symbol erscheint in Waybar. Die Anmeldung richtest du beim ersten Start einmal ein.
+  systemd.user.services.synology-drive = {
+    Unit = {
+      Description = "Synology Drive Client";
+      After = [ "graphical-session.target" "waybar.service" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.synology-drive-client}/bin/synology-drive";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   home.packages = with pkgs; [
+    # Synchronisation
+    synology-drive-client
     # Internet & Kommunikation
     firefox
     thunderbird
