@@ -19,8 +19,7 @@
   services.ssh-agent.enable = true;
   programs.ssh = {
     enable = true;
-    enableDefaultConfig = false;
-    matchBlocks."*".addKeysToAgent = "yes";
+    settings."*".AddKeysToAgent = "yes";
   };
 
   # KDE Connect: Daemon und Tray-Symbol (Waybar-Tray) starten mit der Session.
