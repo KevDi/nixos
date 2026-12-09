@@ -22,6 +22,7 @@
           ./hosts/thinkpad-nixos/hardware-configuration.nix
           ./modules/hyprland.nix
           ./modules/networking.nix
+          ./modules/sddm.nix
 
           home-manager.nixosModules.home-manager
           {

@@ -21,7 +21,7 @@ in
       wallpaper = [
         {
           monitor = "";
-          path = "${config.home.homeDirectory}/Bilder/.wallpaper/lock.png";
+          path = "${./wallpaper/wallpaper.jpg}";
         }
       ];
     };
@@ -55,9 +55,9 @@ in
     settings = {
       background = [
         {
-          color = "rgb(${c.bg})";
-          # Dein altes i3lock-Bild, sobald es auf dem neuen System liegt:
-          # path = "${config.home.homeDirectory}/Bilder/.wallpaper/lock.png";
+          color = "rgb(${c.bg})"; # Fallback, solange das Bild nicht geladen ist
+          path = "${./wallpaper/lock.jpg}";
+          blur_passes = 0; # Blur ist auf dem T450s zu teuer
         }
       ];
       label = [
