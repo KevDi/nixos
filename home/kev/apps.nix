@@ -29,6 +29,18 @@
     indicator = true;
   };
 
+  # Tray-Symbole erst nach Waybar starten, sonst findet das Programm den Tray-Host nicht
+  systemd.user.services.kdeconnect-indicator.Unit.After = [ "waybar.service" ];
+
+  # Icon-Theme für Tray-Symbole: Ohne Theme zeigt Waybar KDE-/Qt-Symbole als leere Fläche
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "breeze-dark";
+      package = pkgs.kdePackages.breeze-icons;
+    };
+  };
+
   # Synology Drive Client als User-Dienst, startet mit der Hyprland-Session.
   # Das Tray-Symbol erscheint in Waybar. Die Anmeldung richtest du beim ersten Start einmal ein.
   systemd.user.services.synology-drive = {
@@ -47,6 +59,8 @@
   home.packages = with pkgs; [
     # Synchronisation
     synology-drive-client
+    kdePackages.breeze-icons # Icons für Tray-Symbole
+    adwaita-icon-theme
     # Internet & Kommunikation
     firefox
     thunderbird
