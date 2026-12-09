@@ -6,6 +6,16 @@
   # QEMU Guest Agent: Kommunikation mit dem Host (z. B. sauberes Herunterfahren aus virt-manager)
   services.qemuGuest.enable = true;
 
+  # Suspend (S3) funktioniert in der VM nicht zuverlässig: der Gast wird beim Aufwachen
+  # neu gestartet und hängt dann an der LUKS-Abfrage. Daher in der VM komplett deaktiviert;
+  # hypridle sperrt weiterhin, nur das anschließende "systemctl suspend" läuft ins Leere.
+  systemd.targets = {
+    sleep.enable = false;
+    suspend.enable = false;
+    hibernate.enable = false;
+    hybrid-sleep.enable = false;
+  };
+
   # SPICE-Gast-Daemon: Zwischenablage zwischen Host und Gast, Auflösung anpassen
   services.spice-vdagentd.enable = true;
 

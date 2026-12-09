@@ -17,7 +17,8 @@
     # Alles, was Mason bisher installiert hat, plus Build-Werkzeuge für Plugins
     extraPackages = with pkgs; [
       # Build-Werkzeuge: telescope-fzf-native (make), LuaSnip (make install_jsregexp),
-      # nvim-treesitter (kompiliert Parser mit gcc)
+      # nvim-treesitter (kompiliert Parser mit gcc, braucht tree-sitter-cli)
+      tree-sitter
       gcc
       gnumake
       git
