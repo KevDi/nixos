@@ -6,7 +6,16 @@
 
   # --- Bootloader: systemd-boot + LUKS ---
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 10; # begrenzt die Einträge im Bootmenü
   boot.loader.efi.canTouchEfiVariables = true;
+
+  # Automatisch aufräumen: Generationen älter als 14 Tage löschen, Store deduplizieren
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+  nix.settings.auto-optimise-store = true;
 
   boot.initrd.luks.devices."cryptroot" = {
     # TODO: UUID mit 'blkid /dev/sda2' ermitteln und hier einsetzen
