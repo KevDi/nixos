@@ -20,4 +20,13 @@
     ./apps.nix
   ];
 
+  # Mauszeiger: schlichtes, kleineres Theme statt des Hyprland-Standards.
+  # hyprcursor.enable setzt zusätzlich HYPRCURSOR_THEME/SIZE für Hyprland.
+  home.pointerCursor = {
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Ice";
+    size = 20;
+    gtk.enable = true;
+    hyprcursor.enable = true;
+  };
 }
