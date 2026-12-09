@@ -1,6 +1,18 @@
 { pkgs, ... }:
 
 {
+  programs.git = {
+    enable = true;
+    settings = {
+      user = {
+        name = "KevDi";
+        email = "kevin.dick91@yahoo.de";
+      };
+      init.defaultBranch = "main";
+      pull.rebase = true;
+    };
+  };
+
   home.packages = with pkgs; [
     # Internet & Kommunikation
     firefox
