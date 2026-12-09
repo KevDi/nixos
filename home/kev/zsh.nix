@@ -53,6 +53,15 @@
       toggle-wifi = "nmcli radio wifi off && nmcli radio wifi on";
       df = "df -h";
 
+      ## NixOS (Flake-Ausgabe kommt aus $NIXOS_HOST, in der VM per modules/vm-guest.nix gesetzt)
+      nrs = "nixos-rebuild switch --flake ~/nixos-config#\${NIXOS_HOST:-thinkpad-nixos} --sudo";
+      nrb = "nixos-rebuild build --flake ~/nixos-config#\${NIXOS_HOST:-thinkpad-nixos}";
+      nrt = "nixos-rebuild test --flake ~/nixos-config#\${NIXOS_HOST:-thinkpad-nixos} --sudo";
+      nup = "nix flake update --flake ~/nixos-config && nrs";
+      nrollback = "nixos-rebuild switch --rollback --sudo";
+      ngc = "sudo nix-collect-garbage --delete-older-than 14d";
+      Nix = "cd ~/nixos-config";
+
       ## Configs
       Config = "cd ~/.config";
 

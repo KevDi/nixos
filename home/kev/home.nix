@@ -23,6 +23,7 @@
   # Mauszeiger: schlichtes, kleineres Theme statt des Hyprland-Standards.
   # hyprcursor.enable setzt zusätzlich HYPRCURSOR_THEME/SIZE für Hyprland.
   home.pointerCursor = {
+    enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Ice";
     size = 20;

@@ -6,6 +6,9 @@
   # QEMU Guest Agent: Kommunikation mit dem Host (z. B. sauberes Herunterfahren aus virt-manager)
   services.qemuGuest.enable = true;
 
+  # Welche Flake-Ausgabe die Rebuild-Aliase (nrs, nrb, ...) in zsh.nix bauen
+  environment.sessionVariables.NIXOS_HOST = "thinkpad-nixos-vm";
+
   # Suspend (S3) funktioniert in der VM nicht zuverlässig: der Gast wird beim Aufwachen
   # neu gestartet und hängt dann an der LUKS-Abfrage. Daher in der VM komplett deaktiviert;
   # hypridle sperrt weiterhin, nur das anschließende "systemctl suspend" läuft ins Leere.
