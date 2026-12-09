@@ -67,7 +67,7 @@ in
         };
         network = {
           format-wifi = "${i "f1eb"}  {essid}";
-          format-ethernet = "${i "f6ff"}  verbunden";
+          format-ethernet = "${i "f0e8"}  verbunden";
           format-disconnected = "${i "f071"}  offline";
           tooltip-format = "{ifname}: {ipaddr} ({signalStrength}%)";
         };
