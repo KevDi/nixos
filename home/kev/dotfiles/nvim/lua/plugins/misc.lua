@@ -30,7 +30,8 @@ return {
     opts = { signs = false },
   },
   {
-    'norcalli/nvim-colorizer.lua',
+    'catgoose/nvim-colorizer.lua',
+    event = 'BufReadPre',
     config = function()
       require('colorizer').setup()
     end,
