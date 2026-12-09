@@ -27,7 +27,6 @@
         "systemd"
         "web-search"
         "git"
-        "ssh-agent"
         "golang"
       ];
       # Wird vor dem Laden von Oh-My-Zsh gesetzt

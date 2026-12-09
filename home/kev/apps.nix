@@ -13,6 +13,16 @@
     };
   };
 
+  # Ein gemeinsamer SSH-Agent als systemd-User-Dienst für alle Terminals und Apps.
+  # Den Schlüssel (~/.ssh/id_rsa) legst du von Hand ab; er gehört nicht ins Repo.
+  # Die Passphrase wird beim ersten Gebrauch abgefragt, danach hält der Agent den Schlüssel.
+  services.ssh-agent.enable = true;
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    matchBlocks."*".addKeysToAgent = "yes";
+  };
+
   home.packages = with pkgs; [
     # Internet & Kommunikation
     firefox
