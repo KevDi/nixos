@@ -1,7 +1,8 @@
 import QtQuick 2.15
-import SddmComponents 2.0
+import QtQuick.Controls 2.15
 
 Rectangle {
+    id: root
     width: 1024
     height: 768
     color: "#1a1b26"
@@ -13,13 +14,13 @@ Rectangle {
     }
 
     function doLogin() {
-        sddm.login(user.text, password.text, sessionModel.lastIndex)
+        sddm.login(userField.text, passwordField.text, sessionModel.lastIndex)
     }
 
     Rectangle {
         anchors.centerIn: parent
         width: 360
-        height: 230
+        height: 240
         radius: 16
         color: "#cc1a1b26"
         border.color: "#7aa2f7"
@@ -29,24 +30,42 @@ Rectangle {
             anchors.centerIn: parent
             spacing: 12
 
-            TextBox {
-                id: user
+            TextField {
+                id: userField
                 width: 300
+                placeholderText: "Benutzer"
                 text: userModel.lastUser
-                KeyNavigation.tab: password
+                color: "#c0caf5"
+                KeyNavigation.tab: passwordField
+                background: Rectangle {
+                    radius: 8
+                    color: "#24283b"
+                    border.color: userField.activeFocus ? "#bb9af7" : "#292e42"
+                    border.width: 2
+                }
             }
 
-            PasswordBox {
-                id: password
+            TextField {
+                id: passwordField
                 width: 300
+                placeholderText: "Passwort"
+                echoMode: TextInput.Password
+                color: "#c0caf5"
                 focus: true
-                Keys.onReturnPressed: doLogin()
+                Keys.onReturnPressed: root.doLogin()
+                Keys.onEnterPressed: root.doLogin()
+                background: Rectangle {
+                    radius: 8
+                    color: "#24283b"
+                    border.color: passwordField.activeFocus ? "#bb9af7" : "#292e42"
+                    border.width: 2
+                }
             }
 
             Button {
-                text: "Anmelden"
                 width: 300
-                onClicked: doLogin()
+                text: "Anmelden"
+                onClicked: root.doLogin()
             }
         }
     }
@@ -54,8 +73,8 @@ Rectangle {
     Connections {
         target: sddm
         function onLoginFailed() {
-            password.text = ""
-            password.focus = true
+            passwordField.text = ""
+            passwordField.forceActiveFocus()
         }
     }
 }

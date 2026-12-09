@@ -16,6 +16,7 @@ let
     Type=sddm-theme
     MainScript=Main.qml
     ConfigFile=theme.conf
+    QtVersion=6
     EOF
     touch $dir/theme.conf
   '';
