@@ -76,6 +76,7 @@ in
           format-muted = "${i "f026"}  stumm";
           format-icons.default = [ (i "f027") (i "f028") ];
           on-click = "pavucontrol";
+          on-click-middle = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         };
         tray = {
           spacing = 8;
