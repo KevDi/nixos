@@ -5,7 +5,8 @@ return {
     'nvim-lua/plenary.nvim',
     'nvim-tree/nvim-web-devicons',
     'MunifTanjim/nui.nvim',
-    '3rd/image.nvim', -- Optional image support in preview window: See `# Preview Mode` for more information
+    -- image.nvim (optionale Bildvorschau) ist entfernt: es braucht einen Lua-Rock (magick),
+    -- und lazys luarocks/hererocks-Bootstrap funktioniert unter NixOS nicht.
     {
       's1n7ax/nvim-window-picker',
       version = '2.*',
