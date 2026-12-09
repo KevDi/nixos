@@ -1,7 +1,14 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
+let
+  # Profilordner der separaten Firefox-Instanz; Firefox legt ihn bei --profile nicht selbst an
+  privateProfile = "${config.home.homeDirectory}/.mozilla/firefox-private";
+in
 {
   home.packages = [ pkgs.pyprland ];
+
+  # Legt den Ordner an (Home Manager erzeugt dafür das Elternverzeichnis)
+  home.file.".mozilla/firefox-private/.keep".text = "";
 
   # Daemon als User-Dienst, startet mit der Hyprland-Session (UWSM)
   systemd.user.services.pyprland = {
@@ -31,13 +38,12 @@
 
     # i3: for_window [class="firefox" title=".*(Privater*)"] ... move scratchpad
     #     bindsym mod1+f [class="firefox" title=".*(Privat *)"] scratchpad show
-    # Firefox übergibt "--private-window" an die schon laufende Instanz und
-    # beendet sich sofort. Deshalb wird das Fenster am Titel statt am Prozess erkannt.
+    # Eigene Firefox-Instanz mit eigenem Profil und eigener Fensterklasse. Ein normales
+    # "firefox --private-window" würde an die laufende Instanz übergeben; das neue Fenster
+    # hätte dann zunächst keinen erkennbaren Titel, und Float-/Größenregeln griffen nicht.
     [scratchpads.firefox-private]
-    command = "firefox --private-window"
-    match_by = "title"
-    title = "re:.*(Privater Modus|Private Browsing).*"
-    process_tracking = false
+    command = "firefox --no-remote --new-instance --name firefox-private --profile ${privateProfile} --private-window"
+    class = "firefox-private"
     size = "90% 90%"
     animation = "fromTop"
   '';

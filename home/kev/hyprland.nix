@@ -139,8 +139,13 @@ in
       local locker   = "loginctl lock-session"  -- i3: i3lock (hypridle startet hyprlock)
       local pypr     = "pypr"
 
-      -- Autostart: erfolgt über systemd-User-Dienste (waybar, mako, pyprland,
-      -- hyprpaper, hypridle, nm-applet, hyprpolkitagent), nicht über exec_cmd.
+      -- Autostart: Dienste (waybar, mako, pyprland, hyprpaper, hypridle, nm-applet,
+      -- hyprpolkitagent) laufen als systemd-User-Dienste. Nur Programme mit Fenster
+      -- starten hier; die Window-Rules unten legen sie auf Workspace 1 bzw. 2.
+      hl.on("hyprland.start", function()
+        hl.exec_cmd("firefox")
+        hl.exec_cmd(terminal)
+      end)
 
       --------------------------------
       ---- AUSSEHEN / VERHALTEN ----
@@ -245,7 +250,6 @@ in
       -- App-Scratchpads (i3: mod1+k, mod1+f) über pyprland, siehe pyprland.nix
       hl.bind("ALT + K",         hl.dsp.exec_cmd(pypr .. " toggle keepass"))
       hl.bind("ALT + F",         hl.dsp.exec_cmd(pypr .. " toggle firefox-private"))
-      hl.bind("ALT + SHIFT + F", hl.dsp.exec_cmd("firefox --private-window"))
 
       -- Workspaces 1-9:
       --   SUPER+N         -> Workspace wechseln
@@ -356,7 +360,7 @@ in
       hl.window_rule({ name = "float-file-transfer", match = { title = "File Transfer.*" },    float = true })
       -- Scratchpad-Fenster müssen floating sein (i3: "floating enable")
       hl.window_rule({ name = "float-keepass",       match = { class = "org.keepassxc.KeePassXC" }, float = true })
-      hl.window_rule({ name = "float-firefox-private", match = { class = "(?i)firefox", title = ".*(Privater Modus|Private Browsing).*" }, float = true })
+      hl.window_rule({ name = "float-firefox-private", match = { class = "firefox-private" }, float = true })
 
       -- Feste Workspaces (i3: assign). "silent" = Fenster landet dort, ohne dass du hinwechselst.
       -- Private Firefox-Fenster sind ausgenommen, die gehören ins Scratchpad.
