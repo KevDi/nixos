@@ -35,6 +35,7 @@ in
     class = "org.keepassxc.KeePassXC"
     size = "45% 75%"
     animation = "fromTop"
+    pinned = false
 
     # i3: for_window [class="firefox" title=".*(Privater*)"] ... move scratchpad
     #     bindsym mod1+f [class="firefox" title=".*(Privat *)"] scratchpad show
@@ -46,5 +47,6 @@ in
     class = "firefox-private"
     size = "90% 90%"
     animation = "fromTop"
+    pinned = false
   '';
 }
