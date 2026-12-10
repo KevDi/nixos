@@ -257,6 +257,7 @@ in
       -- App-Scratchpads (i3: mod1+k, mod1+f) über pyprland, siehe pyprland.nix
       hl.bind("ALT + K",         hl.dsp.exec_cmd(pypr .. " toggle keepass"))
       hl.bind("ALT + F",         hl.dsp.exec_cmd(pypr .. " toggle firefox-private"))
+      hl.bind("ALT + C",         hl.dsp.exec_cmd(pypr .. " toggle chromium-private"))
 
       -- Workspaces 1-9:
       --   SUPER+N         -> Workspace wechseln
@@ -369,6 +370,7 @@ in
       -- Scratchpad-Fenster müssen floating sein (i3: "floating enable")
       hl.window_rule({ name = "float-keepass",       match = { class = "org.keepassxc.KeePassXC" }, float = true })
       hl.window_rule({ name = "float-firefox-private", match = { class = "firefox-private" }, float = true })
+      hl.window_rule({ name = "float-chromium-private", match = { class = "chromium-private" }, float = true })
 
       -- Feste Workspaces (i3: assign). "silent" = Fenster landet dort, ohne dass du hinwechselst.
       -- Private Firefox-Fenster sind ausgenommen, die gehören ins Scratchpad.

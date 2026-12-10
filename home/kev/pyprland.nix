@@ -48,5 +48,12 @@ in
     size = "90% 90%"
     animation = "fromTop"
     pinned = false
+
+    [scratchpads.chromium-private]
+    command = "chromium --incognito --user-data-dir=${config.home.homeDirectory}/.config/chromium-private --class=chromium-private --ozone-platfrom=wayland"
+    class = "chromium-private"
+    size = "90% 90%"
+    animation = "fromTop"
+    pinned = false
   '';
 }
