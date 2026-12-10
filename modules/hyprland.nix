@@ -18,7 +18,7 @@
   # Dateimanager Thunar mit Plugins für Archive und Wechseldatenträger
   programs.thunar = {
     enable = true;
-    plugins = with pkgs.xfce; [ thunar-archive-plugin thunar-volman ];
+    plugins = with pkgs; [ thunar-archive-plugin thunar-volman ];
   };
   services.gvfs.enable = true;    # Papierkorb, USB-Laufwerke, Netzwerkfreigaben (z.B. NAS)
   services.tumbler.enable = true; # Vorschaubilder (Fotos, Videos, PDFs)
