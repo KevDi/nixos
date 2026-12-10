@@ -35,6 +35,7 @@
             ./modules/networking.nix
             ./modules/sddm.nix
             ./modules/podman.nix
+            ./modules/firefox.nix
 
             home-manager.nixosModules.home-manager
             {

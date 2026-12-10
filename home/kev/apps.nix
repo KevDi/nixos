@@ -35,10 +35,25 @@
   # Icon-Theme für Tray-Symbole: Ohne Theme zeigt Waybar KDE-/Qt-Symbole als leere Fläche
   gtk = {
     enable = true;
+    theme = {
+      name = "Adwaita-dark";
+      package = pkgs.gnome-themes-extra;
+    };
     iconTheme = {
       name = "breeze-dark";
       package = pkgs.kdePackages.breeze-icons;
     };
+    gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+    gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
+  };
+
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
+  qt = {
+    enable = true;
+    platfromTheme.name = "gtk";
+    style.name = "adwaita-dark";
+    style.package = pkgs.adwaita-qt;
   };
 
   # Synology Drive Client als User-Dienst, startet mit der Hyprland-Session.
@@ -65,7 +80,6 @@
     kdePackages.breeze-icons # Icons für Tray-Symbole
     adwaita-icon-theme
     # Internet & Kommunikation
-    firefox
     thunderbird
     chromium
 
@@ -89,5 +103,6 @@
     networkmanagerapplet
     distrobox
     spotify
+    veracrypt
   ];
 }
