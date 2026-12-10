@@ -7,6 +7,13 @@
 
   programs.home-manager.enable = true;
 
+  # Home-Manager erzeugt ~/.config/fontconfig/conf.d/52-hm-default-fonts.conf. Ohne Einträge
+  # bleibt die Datei leer, und Qt-Programme melden "Fontconfig error ... no element found".
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts.monospace = [ "Hack Nerd Font" ];
+  };
+
   imports = [
     ./zsh.nix
     ./neovim.nix

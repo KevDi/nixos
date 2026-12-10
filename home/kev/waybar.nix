@@ -80,6 +80,9 @@ in
         };
         tray = {
           spacing = 8;
+          # KDE Connect meldet sich als "Passive", solange kein Gerät verbunden ist;
+          # Waybar blendet solche Einträge sonst aus.
+          show-passive-items = true;
         };
       };
     };
