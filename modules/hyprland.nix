@@ -15,6 +15,14 @@
   # aktivieren, das ohne eigene Config nichts sinnvolles tut.
   security.pam.services.hyprlock = { };
 
+  # Dateimanager Thunar mit Plugins für Archive und Wechseldatenträger
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs.xfce; [ thunar-archive-plugin thunar-volman ];
+  };
+  services.gvfs.enable = true;    # Papierkorb, USB-Laufwerke, Netzwerkfreigaben (z.B. NAS)
+  services.tumbler.enable = true; # Vorschaubilder (Fotos, Videos, PDFs)
+
   # KDE Connect (Handy-Kopplung): installiert das Paket und öffnet die Firewall-Ports
   # 1714-1764 (TCP/UDP), ohne die sich Geräte im WLAN nicht finden. Der Dienst selbst
   # startet über Home-Manager (siehe home/kev/apps.nix).

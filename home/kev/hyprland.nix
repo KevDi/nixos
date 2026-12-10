@@ -202,6 +202,7 @@ in
       hl.bind(mainMod .. " + Return",    hl.dsp.exec_cmd(terminal))
       hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())          -- i3: kill
       hl.bind(mainMod .. " + D",         hl.dsp.exec_cmd(menu))
+      hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("thunar"))
 
       -- Fokus: i3-Standardbelegung j/k/l/ö (NICHT vim-hjkl) + Pfeiltasten.
       -- i3 nutzte "semicolon"; auf deutschem Layout liegt an dieser Stelle das "ö".
