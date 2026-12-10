@@ -24,7 +24,7 @@
 
       # TODO: Bus-IDs mit 'lspci | grep -E "VGA|3D"' ermitteln (Werte dezimal!)
       intelBusId = "PCI:0:2:0";
-      nvidiaBusId = "PCI:9:0:0";
+      nvidiaBusId = "PCI:4:0:0";
     };
   };
 

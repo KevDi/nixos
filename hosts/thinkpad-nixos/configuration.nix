@@ -19,7 +19,7 @@
 
   boot.initrd.luks.devices."cryptroot" = {
     # TODO: UUID mit 'blkid /dev/sda2' ermitteln und hier einsetzen
-    device = "/dev/disk/by-uuid/XXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX";
+    device = "/dev/disk/by-uuid/1e334f67-06e3-4df8-8a25-c2c856f411eb";
     allowDiscards = true; # TRIM für SSDs durch die Verschlüsselung durchreichen
   };
 
@@ -80,6 +80,7 @@
     description = "User";
     extraGroups = [ "wheel" "networkmanager" "video" "input" ];
     shell = pkgs.zsh;
+    hashedPassword = "$6$jmpAtmTzvjFKDIw0$gbVHHHOFp.mPERW0Yd4lnZb0zgNNbyvd7bH6/Y/YKgGOZyr35si3o84AMOqJPC5hmeUjFQsxCZejyNc06iAda1";
     # hashedPassword = "$6$...";
     # Einfachere Alternative (Passwort landet im Klartext im Nix-Store, danach per 'passwd' ändern):
     # initialPassword = "changeme";
