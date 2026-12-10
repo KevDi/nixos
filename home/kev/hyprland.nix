@@ -358,6 +358,7 @@ in
       ---------------------------------
       -- Hyprland vergleicht Klassen per vollständigem Regex-Match (RE2),
       -- (?i) macht ihn unabhängig von Groß-/Kleinschreibung.
+      hl.window_rule({ name = "supress-maximize", match = { class = ".*" }, suprress_event = "maximize" })
       hl.window_rule({
         name  = "float-tools",
         match = { class = "(?i).*(pavucontrol|gparted|simple-?scan|galculator|system-config-printer|virtualbox|nm-connection-editor).*" },
