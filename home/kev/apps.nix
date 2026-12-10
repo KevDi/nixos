@@ -46,7 +46,10 @@
   systemd.user.services.synology-drive = {
     Unit = {
       Description = "Synology Drive Client";
-      After = [ "graphical-session.target" "waybar.service" ];
+      After = [
+        "graphical-session.target"
+        "waybar.service"
+      ];
       PartOf = [ "graphical-session.target" ];
     };
     Service = {
@@ -64,6 +67,7 @@
     # Internet & Kommunikation
     firefox
     thunderbird
+    chromium
 
     # Sicherheit
     keepassxc
@@ -77,11 +81,13 @@
     gimp
 
     # Hilfswerkzeuge für den Desktop-Alltag
-    grim          # Screenshots (Wayland)
-    slurp         # Bereichsauswahl für Screenshots
-    wl-clipboard  # Zwischenablage CLI
+    grim # Screenshots (Wayland)
+    slurp # Bereichsauswahl für Screenshots
+    wl-clipboard # Zwischenablage CLI
     brightnessctl # Bildschirmhelligkeit (ThinkPad-Tastenkombinationen)
-    pavucontrol   # Audio-Mixer GUI
+    pavucontrol # Audio-Mixer GUI
     networkmanagerapplet
+    distrobox
+    spotify
   ];
 }
