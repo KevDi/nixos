@@ -18,9 +18,12 @@
   # Dateimanager Thunar mit Plugins für Archive und Wechseldatenträger
   programs.thunar = {
     enable = true;
-    plugins = with pkgs; [ thunar-archive-plugin thunar-volman ];
+    plugins = with pkgs; [
+      thunar-archive-plugin
+      thunar-volman
+    ];
   };
-  services.gvfs.enable = true;    # Papierkorb, USB-Laufwerke, Netzwerkfreigaben (z.B. NAS)
+  services.gvfs.enable = true; # Papierkorb, USB-Laufwerke, Netzwerkfreigaben (z.B. NAS)
   services.tumbler.enable = true; # Vorschaubilder (Fotos, Videos, PDFs)
 
   # KDE Connect (Handy-Kopplung): installiert das Paket und öffnet die Firewall-Ports
@@ -36,5 +39,6 @@
     NIXOS_OZONE_WL = "1";
     # Mit X11-Fallback, falls ein Qt-Programm kein Wayland-Plugin hat
     QT_QPA_PLATFORM = "wayland;xcb";
+    XKB_DEFAULT_LAYOUT = "de";
   };
 }

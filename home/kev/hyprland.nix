@@ -37,14 +37,20 @@ in
         after_sleep_cmd = "";
       };
       listener = [
-        { timeout = 300; on-timeout = "loginctl lock-session"; }
+        {
+          timeout = 300;
+          on-timeout = "loginctl lock-session";
+        }
         {
           # hyprctl dispatch erwartet seit Hyprland 0.55 einen Lua-Ausdruck
           timeout = 330;
           on-timeout = ''hyprctl dispatch 'hl.dsp.dpms({ action = "off" })' '';
           on-resume = ''hyprctl dispatch 'hl.dsp.dpms({ action = "on" })' '';
         }
-        { timeout = 900; on-timeout = "systemctl suspend"; }
+        {
+          timeout = 900;
+          on-timeout = "systemctl suspend";
+        }
       ];
     };
   };
@@ -127,7 +133,7 @@ in
         output   = "",
         mode     = "preferred",
         position = "auto",
-        scale    = "auto",
+        scale    = 1,
       })
 
       -------------------
