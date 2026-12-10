@@ -25,6 +25,7 @@
     ./kitty.nix
     ./vscode.nix
     ./apps.nix
+    ./kanshi.nix
   ];
 
   # Mauszeiger: schlichtes, kleineres Theme statt des Hyprland-Standards.
