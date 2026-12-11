@@ -26,7 +26,6 @@
   nix.settings.auto-optimise-store = true;
 
   boot.initrd.luks.devices."cryptroot" = {
-    # TODO: UUID mit 'blkid /dev/sda2' ermitteln und hier einsetzen
     device = "/dev/disk/by-uuid/1e334f67-06e3-4df8-8a25-c2c856f411eb";
     allowDiscards = true; # TRIM für SSDs durch die Verschlüsselung durchreichen
   };
@@ -66,7 +65,14 @@
   # --- Zeitzone & Locale ---
   time.timeZone = "Europe/Berlin";
   i18n.defaultLocale = "de_DE.UTF-8";
-  console.keyMap = "de";
+
+  services.xserver.xkb = {
+    layout = "de";
+    model = "pc105";
+    variant = "";
+  };
+
+  console.useXkbConfig = true;
 
   # --- Grafik (Basis, NVIDIA-Details in modules/nvidia.nix) ---
   hardware.graphics = {
