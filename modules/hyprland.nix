@@ -23,6 +23,8 @@
       thunar-volman
     ];
   };
+  programs.file-roller.enable = true;
+
   services.gvfs.enable = true; # Papierkorb, USB-Laufwerke, Netzwerkfreigaben (z.B. NAS)
   services.tumbler.enable = true; # Vorschaubilder (Fotos, Videos, PDFs)
 

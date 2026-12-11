@@ -189,6 +189,9 @@ in
             natural_scroll = true,
           },
         },
+        cursor = {
+          no_wraps = true,
+        },
         binds = {
           workspace_back_and_forth    = true, -- i3: workspace_auto_back_and_forth yes
           movefocus_cycles_groupfirst = true, -- Fokus wandert erst durch Tabs (Gruppen)

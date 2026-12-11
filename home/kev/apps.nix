@@ -32,6 +32,12 @@
   # Tray-Symbole erst nach Waybar starten, sonst findet das Programm den Tray-Host nicht
   systemd.user.services.kdeconnect-indicator.Unit.After = [ "waybar.service" ];
 
+  # Clipboard Manager: Starten mit der Session
+  services.copyq.enable = true;
+
+  # Tray Symbol erst nach waybar
+  systemd.user.services.copyq.Unit.After = [ "waybar.service" ];
+
   # Icon-Theme für Tray-Symbole: Ohne Theme zeigt Waybar KDE-/Qt-Symbole als leere Fläche
   gtk = {
     enable = true;
@@ -104,5 +110,6 @@
     distrobox
     spotify
     veracrypt
+    yt-dlp
   ];
 }

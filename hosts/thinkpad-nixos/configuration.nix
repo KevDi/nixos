@@ -1,7 +1,15 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nixpkgs.config.allowUnfree = true;
 
   # --- Bootloader: systemd-boot + LUKS ---
@@ -78,7 +86,12 @@
   users.users.kev = {
     isNormalUser = true;
     description = "User";
-    extraGroups = [ "wheel" "networkmanager" "video" "input" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+      "video"
+      "input"
+    ];
     shell = pkgs.zsh;
     hashedPassword = "$6$jmpAtmTzvjFKDIw0$gbVHHHOFp.mPERW0Yd4lnZb0zgNNbyvd7bH6/Y/YKgGOZyr35si3o84AMOqJPC5hmeUjFQsxCZejyNc06iAda1";
     # hashedPassword = "$6$...";
@@ -102,6 +115,9 @@
     curl
     cryptsetup
     btrfs-progs
+    unzip
+    p7zip
+    unrar
   ];
 
   # XDG Desktop Portal (für Screensharing, Dateiauswahl-Dialoge etc. unter Wayland)
