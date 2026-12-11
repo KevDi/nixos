@@ -111,5 +111,8 @@
     spotify
     veracrypt
     yt-dlp
+    python3
+    uv
+    ruff
   ];
 }

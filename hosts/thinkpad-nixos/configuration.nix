@@ -99,6 +99,11 @@
   };
   programs.zsh.enable = true; # Shell systemweit registrieren
 
+  services.gnome.gnome-keyring.enable = true;
+  programs.seahorse.enable = true;
+  security.pam.services.sddm.enableGnomeKeyring = true;
+  security.pam.services.hyprlock.enableGnomeKeyring = true;
+
   # --- Display Manager: SDDM mit Wayland-Support ---
   services.displayManager.sddm = {
     enable = true;

@@ -190,7 +190,7 @@ in
           },
         },
         cursor = {
-          no_wraps = true,
+          no_warps = true,
         },
         binds = {
           workspace_back_and_forth    = true, -- i3: workspace_auto_back_and_forth yes
