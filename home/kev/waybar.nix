@@ -13,14 +13,25 @@ in
       mainBar = {
         layer = "top";
         position = "top";
-        height = 34;
+        height = 30;
         margin-top = 6;
         margin-left = 8;
         margin-right = 8;
         spacing = 8;
-        modules-left = [ "hyprland/workspaces" "hyprland/submap" ];
+        modules-left = [
+          "hyprland/workspaces"
+          "hyprland/submap"
+        ];
         modules-center = [ "clock" ];
-        modules-right = [ "cpu" "temperature" "backlight" "network" "pulseaudio" "battery" "tray" ];
+        modules-right = [
+          "cpu"
+          "temperature"
+          "backlight"
+          "network"
+          "pulseaudio"
+          "battery"
+          "tray"
+        ];
 
         "hyprland/workspaces" = {
           format = "{icon}";
@@ -59,11 +70,20 @@ in
           tooltip-format = "{:%A, %d. %B %Y}";
         };
         battery = {
-          states = { warning = 30; critical = 15; };
+          states = {
+            warning = 30;
+            critical = 15;
+          };
           format = "{icon}  {capacity}%";
           format-charging = "${i "f0e7"}  {capacity}%";
           format-plugged = "${i "f1e6"}  {capacity}%";
-          format-icons = [ (i "f244") (i "f243") (i "f242") (i "f241") (i "f240") ];
+          format-icons = [
+            (i "f244")
+            (i "f243")
+            (i "f242")
+            (i "f241")
+            (i "f240")
+          ];
         };
         network = {
           format-wifi = "${i "f1eb"}  {essid}";
@@ -74,7 +94,10 @@ in
         pulseaudio = {
           format = "{icon}  {volume}%";
           format-muted = "${i "f026"}  stumm";
-          format-icons.default = [ (i "f027") (i "f028") ];
+          format-icons.default = [
+            (i "f027")
+            (i "f028")
+          ];
           on-click = "pavucontrol";
           on-click-middle = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         };
@@ -89,7 +112,7 @@ in
     style = ''
       * {
         font-family: "Hack Nerd Font";
-        font-size: 13px;
+        font-size: 11px;
         border: none;
         min-height: 0;
       }
