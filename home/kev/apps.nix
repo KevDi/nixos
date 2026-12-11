@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   programs.git = {
@@ -17,10 +17,11 @@
   # Den Schlüssel (~/.ssh/id_rsa) legst du von Hand ab; er gehört nicht ins Repo.
   # Die Passphrase wird beim ersten Gebrauch abgefragt, danach hält der Agent den Schlüssel.
   services.ssh-agent.enable = true;
-  programs.ssh = {
-    enable = true;
-    settings."*".AddKeysToAgent = "yes";
-  };
+  home.activation.sshConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    run mkdir -p "$HOME/.ssh";
+    run rm -f "$HOME/.ssh/config";
+    run install -m 600 ${pkgs.writeText "ssh-config" "Host *\n  AddKeysToAgent yes\n"} "$HOME/.ssh/config"
+  '';
 
   # KDE Connect: Daemon und Tray-Symbol (Waybar-Tray) starten mit der Session.
   # Firewall-Ports: siehe modules/hyprland.nix
