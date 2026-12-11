@@ -202,7 +202,7 @@ in
       })
 
       -- i3: smart_gaps on  ->  keine Gaps, wenn nur ein Fenster auf dem Workspace ist
-      hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0, no_rounding = true, no_border = true })
+      -- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0, no_rounding = true, no_border = true })
       hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0, no_rounding = true, no_border = true })
 
       ---------------------
