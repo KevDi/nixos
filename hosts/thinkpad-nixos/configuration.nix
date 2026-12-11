@@ -115,6 +115,7 @@
     curl
     cryptsetup
     btrfs-progs
+    file-roller
     unzip
     p7zip
     unrar
