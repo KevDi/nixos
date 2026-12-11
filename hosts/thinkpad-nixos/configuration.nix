@@ -93,7 +93,6 @@
       "input"
     ];
     shell = pkgs.zsh;
-    hashedPassword = "$6$jmpAtmTzvjFKDIw0$gbVHHHOFp.mPERW0Yd4lnZb0zgNNbyvd7bH6/Y/YKgGOZyr35si3o84AMOqJPC5hmeUjFQsxCZejyNc06iAda1";
     # hashedPassword = "$6$...";
     # Einfachere Alternative (Passwort landet im Klartext im Nix-Store, danach per 'passwd' ändern):
     # initialPassword = "changeme";
