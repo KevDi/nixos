@@ -15,6 +15,7 @@ let
         less
         coreutils
         xdg-utils
+        procps # pidof: die App fragt damit AutoBookService ab und hängt sonst im Splash
         libx11
         libjpeg
         snappy
