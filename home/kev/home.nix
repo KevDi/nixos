@@ -26,6 +26,7 @@
     ./vscode.nix
     ./apps.nix
     ./kanshi.nix
+    ./dm-fotowelt.nix
   ];
 
   # Mauszeiger: schlichtes, kleineres Theme statt des Hyprland-Standards.
