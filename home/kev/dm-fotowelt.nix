@@ -37,6 +37,24 @@ let
         libxi
         libxrandr
         libxtst
+        libxkbfile
+        libice
+        libsm
+        libxcb-cursor
+        libxcb-wm
+        libxcb-image
+        libxcb-keysyms
+        libxcb-render-util
+        glib
+        libglvnd
+        libdrm
+        libgbm
+        brotli
+        libaom
+        dbus
+        expat
+        wayland
+        systemdLibs
       ];
     runScript = pkgs.writeShellScript "dm-fotowelt-run" ''
       dir="${installDir}"
