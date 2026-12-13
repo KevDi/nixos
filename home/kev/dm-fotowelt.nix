@@ -67,6 +67,10 @@ let
         mkdir -p "$dir"
         (cd "$tmp" && perl install.pl --update --keepPackages --installDir="$dir")
       fi
+      # Die App bringt ihr eigenes Qt 6.9 mit. Die Qt-Variablen der Sitzung (System-Plugins,
+      # Style, Plattform-Theme) würden Plugins anderer Qt-Versionen laden und die Oberfläche brechen.
+      unset QT_PLUGIN_PATH QT_STYLE_OVERRIDE QT_QPA_PLATFORMTHEME
+      export QT_QPA_PLATFORM=xcb
       cd "$dir"
       exec "./dm Foto by CEWE" "$@"
     '';
