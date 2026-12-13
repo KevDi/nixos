@@ -18,7 +18,7 @@ let
         libx11
         libjpeg
         snappy
-        libxcrypt-compat
+        libxcrypt-legacy
         zlib
         openssl
         fontconfig
@@ -28,15 +28,15 @@ let
         alsa-lib
         nss
         nspr
-        xorg.libxcb
-        xorg.libXext
-        xorg.libXrender
-        xorg.libXcomposite
-        xorg.libXdamage
-        xorg.libXfixes
-        xorg.libXi
-        xorg.libXrandr
-        xorg.libXtst
+        libxcb
+        libxext
+        libxrender
+        libxcomposite
+        libxdamage
+        libxfixes
+        libxi
+        libxrandr
+        libxtst
       ];
     runScript = pkgs.writeShellScript "dm-fotowelt-run" ''
       dir="${installDir}"
