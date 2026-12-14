@@ -118,7 +118,6 @@
 
     # C++
     gcc
-    clang
     gdb
     gnumake
     cmake
