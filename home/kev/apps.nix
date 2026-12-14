@@ -117,6 +117,7 @@
     ruff
 
     # C++
+    gcc
     clang
     gdb
     gnumake
