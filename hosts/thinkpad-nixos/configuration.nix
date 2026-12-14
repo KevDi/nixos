@@ -97,6 +97,7 @@
       "networkmanager"
       "video"
       "input"
+      "docker"
     ];
     shell = pkgs.zsh;
     # hashedPassword = "$6$...";

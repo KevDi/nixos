@@ -115,5 +115,25 @@
     python3
     uv
     ruff
+
+    # C++
+    clang
+    gdb
+    gnumake
+    cmake
+    ninja
+    pkg-config
+    ccache
+    conan
+    clang-tools
+    valgrind
+
+    # Go
+    go
+    gopls
+    delve
+    golangci-lint
+    gotools
+    gofumpt
   ];
 }
