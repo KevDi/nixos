@@ -131,6 +131,7 @@
     p7zip
     unrar
     parted
+    xxd
   ];
 
   # XDG Desktop Portal (für Screensharing, Dateiauswahl-Dialoge etc. unter Wayland)
