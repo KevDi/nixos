@@ -115,6 +115,8 @@
     python3
     uv
     ruff
+    ffmpeg
+    galculator
 
     # C++
     gcc
