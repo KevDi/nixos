@@ -36,6 +36,9 @@ in
     size = "45% 75%"
     animation = "fromTop"
     pinned = false
+    # Beim Start von pyprland mitstarten (versteckt). Ein zweiter Start von außen
+    # (z. B. exec_cmd) würde ins Leere laufen: KeePassXC erlaubt nur eine Instanz.
+    lazy = false
 
     # i3: for_window [class="firefox" title=".*(Privater*)"] ... move scratchpad
     #     bindsym mod1+f [class="firefox" title=".*(Privat *)"] scratchpad show

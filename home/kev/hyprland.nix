@@ -152,7 +152,6 @@ in
         hl.exec_cmd("firefox")
         hl.exec_cmd(terminal)
         hl.exec_cmd("thunderbird")
-        hl.exec_cmd("keepassxc")
       end)
 
       --------------------------------
