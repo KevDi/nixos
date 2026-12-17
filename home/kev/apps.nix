@@ -33,6 +33,11 @@
   # Tray-Symbole erst nach Waybar starten, sonst findet das Programm den Tray-Host nicht
   systemd.user.services.kdeconnect-indicator.Unit.After = [ "waybar.service" ];
 
+  # Der GTK-Dateidialog braucht die Schemas auch im systemd-User-Dienst.
+  systemd.user.services.kdeconnect-indicator.Service.Environment = [
+    "GSETTINGS_SCHEMA_DIR=${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}/glib-2.0/schemas"
+  ];
+
   # Clipboard Manager: Starten mit der Session
   services.copyq.enable = true;
 
@@ -60,7 +65,7 @@
     enable = true;
     platformTheme.name = "gtk3";
     style.name = "adwaita-dark";
-    style.package = pkgs.adwaita-qt;
+    style.package = pkgs.adwaita-qt6;
   };
 
   # Synology Drive Client als User-Dienst, startet mit der Hyprland-Session.
