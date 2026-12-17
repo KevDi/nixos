@@ -111,6 +111,14 @@
   security.pam.services.sddm.enableGnomeKeyring = true;
   security.pam.services.hyprlock.enableGnomeKeyring = true;
 
+  programs.steam = {
+    enable = true;
+    extraPackages = with pkgs; [
+      libxxf86vm
+      xrandr
+    ];
+  };
+
   # --- Display Manager: SDDM mit Wayland-Support ---
   services.displayManager.sddm = {
     enable = true;
