@@ -106,6 +106,11 @@
     darktable
     gimp
 
+    # Spiele
+    lutris
+    wineWow64Packages.stableFull
+    winetricks
+
     # Hilfswerkzeuge für den Desktop-Alltag
     grim # Screenshots (Wayland)
     slurp # Bereichsauswahl für Screenshots

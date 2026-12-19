@@ -119,6 +119,18 @@
     ];
   };
 
+  fileSystems."/mnt/nas" = {
+    device = "192.168.178.2:/volume1/Dokumente";
+    fsType = "nfs";
+    options = [
+      "_netdev"
+      "nofail"
+      "x-systemd.automount"
+      "x-systemd.idle-timeout=60"
+      "x-systemd.mount-timeout=10s"
+    ];
+  };
+
   # --- Display Manager: SDDM mit Wayland-Support ---
   services.displayManager.sddm = {
     enable = true;
