@@ -140,6 +140,7 @@
     unrar
     parted
     xxd
+    jq
   ];
 
   # XDG Desktop Portal (für Screensharing, Dateiauswahl-Dialoge etc. unter Wayland)

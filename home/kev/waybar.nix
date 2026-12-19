@@ -113,6 +113,9 @@ in
       * {
         font-family: "Hack Nerd Font";
         font-size: 11px;
+      }
+      /* GTK-Menüindikatoren brauchen ihre vom Theme vorgegebene Größe und Umrandung. */
+      *:not(check):not(radio) {
         border: none;
         min-height: 0;
       }
