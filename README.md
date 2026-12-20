@@ -75,6 +75,14 @@ JDownloader aktualisiert sich dort selbst; diese Updates sind nicht durch
 `flake.lock` fixiert. Ändert sich der offizielle Launcher, muss sein Hash in
 der Paketdefinition bewusst aktualisiert werden.
 
+Für das Java-Tray-Symbol startet der User-Dienst `xembedsniproxy` mit der
+grafischen Sitzung. Er übersetzt XEmbed nach StatusNotifierItem für Waybar.
+Das Programm stammt aus `kdePackages.plasma-workspace`; eine Plasma-Sitzung
+wird dadurch nicht aktiviert. Bei `Tray isn't supported!` nach dem Rebuild
+den Dienst mit `systemctl --user start xembedsniproxy.service` starten und
+JDownloader vollständig beenden und neu starten. Diagnose:
+`journalctl --user -u xembedsniproxy.service -b`.
+
 ## Benutzer-Profilbild
 
 Das gemeinsame Bild liegt unter `home/kev/profile/profile.jpeg`.

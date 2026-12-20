@@ -28,6 +28,24 @@ in
 {
   home.packages = [ jdownloader ];
 
+  # Java nutzt XEmbed; Waybars Tray erwartet StatusNotifierItem.
+  systemd.user.services.xembedsniproxy = {
+    Unit = {
+      Description = "XEmbed-Tray-Brücke für Waybar";
+      After = [
+        "graphical-session.target"
+        "waybar.service"
+      ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.kdePackages.plasma-workspace}/bin/xembedsniproxy";
+      Environment = [ "QT_QPA_PLATFORM=xcb" ];
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   xdg.desktopEntries.jdownloader = {
     name = "JDownloader";
     comment = "Downloads verwalten";
