@@ -66,13 +66,25 @@ in
           blur_passes = 0; # Blur ist auf dem T450s zu teuer
         }
       ];
+      image = [
+        {
+          path = "${./profile/profile.jpeg}";
+          size = 112;
+          rounding = -1;
+          border_size = 2;
+          border_color = "rgb(${c.blue})";
+          position = "0, 40";
+          halign = "center";
+          valign = "center";
+        }
+      ];
       label = [
         {
           text = "$TIME";
           color = "rgb(${c.fg})";
           font_size = 80;
           font_family = "Hack Nerd Font";
-          position = "0, 160";
+          position = "0, 240";
           halign = "center";
           valign = "center";
         }
@@ -81,7 +93,7 @@ in
           color = "rgb(${c.muted})";
           font_size = 20;
           font_family = "Hack Nerd Font";
-          position = "0, 90";
+          position = "0, 170";
           halign = "center";
           valign = "center";
         }
@@ -89,7 +101,7 @@ in
       input-field = [
         {
           size = "320, 56";
-          position = "0, -40";
+          position = "0, -80";
           halign = "center";
           valign = "center";
           rounding = 16;

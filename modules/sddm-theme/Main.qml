@@ -20,7 +20,7 @@ Rectangle {
     Rectangle {
         anchors.centerIn: parent
         width: 360
-        height: 240
+        height: profileImage.visible ? 380 : 240
         radius: 16
         color: "#cc1a1b26"
         border.color: "#7aa2f7"
@@ -29,6 +29,16 @@ Rectangle {
         Column {
             anchors.centerIn: parent
             spacing: 12
+
+            Image {
+                id: profileImage
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: 112
+                height: 112
+                source: "profile.jpeg"
+                fillMode: Image.PreserveAspectFit
+                visible: userField.text === "kev"
+            }
 
             TextField {
                 id: userField

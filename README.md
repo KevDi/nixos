@@ -75,20 +75,20 @@ JDownloader aktualisiert sich dort selbst; diese Updates sind nicht durch
 `flake.lock` fixiert. Ändert sich der offizielle Launcher, muss sein Hash in
 der Paketdefinition bewusst aktualisiert werden.
 
-## Benutzer-Profilbild (noch nicht eingerichtet)
+## Benutzer-Profilbild
 
-Ein Profilbild ist sowohl bei SDDM als auch bei Hyprlock möglich:
+Das gemeinsame Bild liegt unter `home/kev/profile/profile.jpeg`.
+Zum Austauschen diese Datei ersetzen und die Konfiguration neu bauen.
 
-- **SDDM:** Das eigene Theme in `modules/sddm-theme/Main.qml` zeigt bisher
-  nur Benutzer- und Passwortfeld. Es müsste um eine Bildanzeige erweitert werden.
-  Ein Benutzerbild allein, etwa unter `~/.face.icon`, reicht bei diesem Theme nicht.
-  Ein Bild im Theme oder unter `/var/lib/AccountsService/icons/kev` ist auch
-  zugänglich, wenn das Home-Verzeichnis beim Login noch nicht verfügbar ist.
-- **Hyprlock:** In `home/kev/hyprland.nix` lässt sich unter
-  `programs.hyprlock.settings.image` ein Bild-Widget mit `path`, `size`,
-  `rounding` und `position` ergänzen.
+- **Benutzerbild:** Home-Manager verlinkt es als `~/.face` und `~/.face.icon`.
+  Anwendungen, die diese Konvention unterstützen, können es so anzeigen.
+- **SDDM:** Das eigene Theme in `modules/sddm-theme/Main.qml` zeigt das Bild
+  oberhalb der Eingabefelder, wenn als Benutzer `kev` eingetragen ist.
+  Das Bild wird direkt ins Theme kopiert und ist deshalb auch ohne Zugriff
+  auf das Home-Verzeichnis beim Login verfügbar.
+- **Hyprlock:** `home/kev/hyprland.nix` zeigt das Bild rund zwischen
+  Datum und Passwortfeld.
 
-Für beide Anzeigen kann dieselbe PNG-/JPG-Datei verwendet werden. Bei einer
-Einbindung über Nix wird das Bild in den Nix-Store kopiert und ist dort für
-lokale Benutzer lesbar. Persönliche Bilder nicht unbeabsichtigt ins Git-Repository
-aufnehmen.
+Das Bild wird in den Nix-Store kopiert und ist dort für lokale Benutzer lesbar.
+Die Datei muss für Git-Flakes von Git erfasst sein; beim Veröffentlichen des
+Repositories wird damit auch das Bild veröffentlicht.
