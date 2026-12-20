@@ -62,8 +62,9 @@ Vollständiger Ablauf: `../guide/14-installation.md`.
 
 ## Shell-Vorschläge in Kitty
 
-Zsh-Autosuggestions erscheinen in gedämpftem Tokyo-Night-Grau und kursiv,
-damit sie sich von der normalen Eingabe unterscheiden. Der Stil wird in
+Zsh-Autosuggestions erscheinen in gedämpftem Tokyo-Night-Grau,
+damit sie sich von der normalen Eingabe unterscheiden. Nach dem Akzeptieren
+mit Pfeil rechts wird der übernommene Text wieder normal dargestellt. Der Stil wird in
 `home/kev/zsh.nix` über `programs.zsh.autosuggestion.highlight` festgelegt;
 die Farbe stammt aus `home/kev/palette.nix`.
 Nach einem Rebuild mit `nrs` die Shell mit `exec zsh` neu starten.

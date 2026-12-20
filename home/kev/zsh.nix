@@ -11,7 +11,7 @@ in
     # Ersetzt das Oh-My-Zsh-Custom-Plugin "zsh-autosuggestions" aus ~/.oh-my-zsh/custom
     autosuggestion = {
       enable = true;
-      highlight = "fg=#${c.muted},italic"; # Vorschläge von der eigenen Eingabe abheben
+      highlight = "fg=#${c.muted}"; # Vorschläge von der eigenen Eingabe abheben
     };
 
     oh-my-zsh = {
