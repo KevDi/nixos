@@ -25,6 +25,7 @@
     ./kitty.nix
     ./vscode.nix
     ./apps.nix
+    ./jdownloader.nix
     ./kanshi.nix
     ./dm-fotowelt.nix
   ];

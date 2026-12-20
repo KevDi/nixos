@@ -59,3 +59,36 @@ Liegt das Repo in der VM noch unter `/etc/nixos`, verschiebst du es vorher nach 
 4. `nixos-install --flake .#thinkpad-nixos`
 
 Vollständiger Ablauf: `../guide/14-installation.md`.
+
+## JDownloader
+
+JDownloader ist als eigenes Home-Manager-Modul in `home/kev/jdownloader.nix` enthalten,
+da die gepinnten Nixpkgs kein JDownloader-Paket anbieten. Verwendet wird der
+[offizielle Launcher](https://installer.jdownloader.org/JDownloader.jar)
+mit festem SHA-256-Hash und Java 21. Nach einem
+`nixos-rebuild switch --flake .#thinkpad-nixos --sudo` (in der VM:
+`thinkpad-nixos-vm`) kannst du ihn über den App-Launcher oder mit
+`jdownloader` starten. Beim ersten Start benötigt er Internet für seine Updates.
+Launcher, Updates und Einstellungen liegen beschreibbar unter
+`${XDG_DATA_HOME:-~/.local/share}/jdownloader`, nicht im Nix-Store.
+JDownloader aktualisiert sich dort selbst; diese Updates sind nicht durch
+`flake.lock` fixiert. Ändert sich der offizielle Launcher, muss sein Hash in
+der Paketdefinition bewusst aktualisiert werden.
+
+## Benutzer-Profilbild (noch nicht eingerichtet)
+
+Ein Profilbild ist sowohl bei SDDM als auch bei Hyprlock möglich:
+
+- **SDDM:** Das eigene Theme in `modules/sddm-theme/Main.qml` zeigt bisher
+  nur Benutzer- und Passwortfeld. Es müsste um eine Bildanzeige erweitert werden.
+  Ein Benutzerbild allein, etwa unter `~/.face.icon`, reicht bei diesem Theme nicht.
+  Ein Bild im Theme oder unter `/var/lib/AccountsService/icons/kev` ist auch
+  zugänglich, wenn das Home-Verzeichnis beim Login noch nicht verfügbar ist.
+- **Hyprlock:** In `home/kev/hyprland.nix` lässt sich unter
+  `programs.hyprlock.settings.image` ein Bild-Widget mit `path`, `size`,
+  `rounding` und `position` ergänzen.
+
+Für beide Anzeigen kann dieselbe PNG-/JPG-Datei verwendet werden. Bei einer
+Einbindung über Nix wird das Bild in den Nix-Store kopiert und ist dort für
+lokale Benutzer lesbar. Persönliche Bilder nicht unbeabsichtigt ins Git-Repository
+aufnehmen.
