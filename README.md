@@ -60,6 +60,14 @@ Liegt das Repo in der VM noch unter `/etc/nixos`, verschiebst du es vorher nach 
 
 Vollständiger Ablauf: `../guide/14-installation.md`.
 
+## Shell-Vorschläge in Kitty
+
+Zsh-Autosuggestions erscheinen in gedämpftem Tokyo-Night-Grau und kursiv,
+damit sie sich von der normalen Eingabe unterscheiden. Der Stil wird in
+`home/kev/zsh.nix` über `programs.zsh.autosuggestion.highlight` festgelegt;
+die Farbe stammt aus `home/kev/palette.nix`.
+Nach einem Rebuild mit `nrs` die Shell mit `exec zsh` neu starten.
+
 ## JDownloader
 
 JDownloader ist als eigenes Home-Manager-Modul in `home/kev/jdownloader.nix` enthalten,

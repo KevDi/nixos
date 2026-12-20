@@ -1,5 +1,8 @@
 { config, pkgs, ... }:
 
+let
+  c = import ./palette.nix;
+in
 {
   programs.zsh = {
     enable = true;
@@ -8,7 +11,7 @@
     # Ersetzt das Oh-My-Zsh-Custom-Plugin "zsh-autosuggestions" aus ~/.oh-my-zsh/custom
     autosuggestion = {
       enable = true;
-      highlight = "fg=#dadada"; # ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE
+      highlight = "fg=#${c.muted},italic"; # Vorschläge von der eigenen Eingabe abheben
     };
 
     oh-my-zsh = {
