@@ -105,6 +105,7 @@
     # Kreativ / Fotobearbeitung
     darktable
     gimp
+    handbrake
 
     # Spiele
     lutris
