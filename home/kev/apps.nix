@@ -111,6 +111,9 @@
     lutris
     wineWow64Packages.stableFull
     winetricks
+    mgba # Game Boy, Game Boy Color und Game Boy Advance
+    rmg # Nintendo 64
+    snes9x-gtk # Super Nintendo
 
     # Hilfswerkzeuge für den Desktop-Alltag
     grim # Screenshots (Wayland)

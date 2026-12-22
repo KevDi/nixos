@@ -92,6 +92,22 @@ den Dienst mit `systemctl --user start xembedsniproxy.service` starten und
 JDownloader vollständig beenden und neu starten. Diagnose:
 `journalctl --user -u xembedsniproxy.service -b`.
 
+## Nintendo-Emulatoren
+
+Die Emulatoren sind in `home/kev/apps.nix` als Home-Manager-Pakete enthalten:
+
+| Anwendung | Konsolen | Terminal |
+|---|---|---|
+| mGBA | Game Boy, Game Boy Color, Game Boy Advance | `mgba-qt` |
+| RMG (Rosalie's Mupen GUI) | Nintendo 64 | `RMG` |
+| Snes9x | SNES / Super Nintendo | `snes9x-gtk` |
+
+Nach `nixos-rebuild switch --flake .#thinkpad-nixos --sudo` stehen sie im
+App-Launcher bereit (in der VM stattdessen `thinkpad-nixos-vm` verwenden).
+Spiele öffnest du über den Dateidialog des jeweiligen Emulators.
+ROMs und BIOS-Dateien sind nicht enthalten; verwende nur Dateien, die du
+rechtmäßig nutzen darfst.
+
 ## Benutzer-Profilbild
 
 Das gemeinsame Bild liegt unter `home/kev/profile/profile.jpeg`.
