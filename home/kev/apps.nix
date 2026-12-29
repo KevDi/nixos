@@ -132,6 +132,7 @@
     ruff
     ffmpeg
     galculator
+    exiftool
 
     # C++
     gcc
