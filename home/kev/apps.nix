@@ -106,6 +106,7 @@
     darktable
     gimp
     handbrake
+    imagination
 
     # Spiele
     lutris
